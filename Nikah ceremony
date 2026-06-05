@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Munaver & Aysha | Nikah Ceremony</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cormorant Garamond',serif;background:#f8f4ec;color:#4b3b20;overflow-x:hidden}
+.hero,.invite{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.hero{
+background:linear-gradient(rgba(248,244,236,.92),rgba(248,244,236,.92));
+text-align:center;
+}
+.frame{
+border:3px solid #c9a44c;border-radius:25px;padding:40px;max-width:900px;width:100%;
+background:rgba(255,255,255,.75);backdrop-filter:blur(5px);
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+}
+.bismillah{font-size:1.5rem;margin-bottom:15px}
+.title{font-family:'Great Vibes',cursive;font-size:4.5rem;color:#b08a2d}
+.subtitle{font-size:1.6rem;letter-spacing:2px}
+.btn{
+display:inline-block;margin-top:30px;padding:15px 35px;
+background:#b08a2d;color:#fff;text-decoration:none;border-radius:30px;
+font-size:1.2rem
+}
+.invite{display:none;text-align:center}
+.names{font-family:'Playfair Display',serif;font-size:3.8rem;font-weight:700;color:#b08a2d;letter-spacing:1px}
+.card{
+background:#fff;border-radius:25px;padding:35px;max-width:950px;width:100%;
+box-shadow:0 10px 30px rgba(0,0,0,.1)
+}
+.countdown{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin:25px 0}
+.box{background:#f6efdf;padding:18px;border-radius:15px;min-width:90px}
+.num{font-size:2rem;font-weight:bold}
+.section-title{font-size:2rem;color:#8b6b3f;margin:15px 0}
+.location{
+display:inline-block;margin-top:20px;padding:14px 28px;
+background:#b08a2d;color:white;text-decoration:none;border-radius:25px
+}
+.flower{position:fixed;top:-20px;animation:fall linear infinite;color:#d4b15a}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg)}
+}
+</style>
+</head>
+<body>
+
+<div id="flowers"></div>
+
+<section class="hero" id="home">
+<div class="frame">
+<div class="bismillah"> Bismillah-ir-Rahman-ir-Rahim</div>
+<div class="subtitle">Wedding Invitation</div>
+<a href="#" class="btn" onclick="openInvitation()">Open Invitation</a>
+</div>
+</section>
+
+<section class="invite" id="invite">
+<div class="card">
+<div class="section-title">Nikah Ceremony</div>
+<div class="names">Munaver Shameem</div>
+<p style="font-size:2rem">&</p>
+<div class="names">Aysha Liya</div>
+
+<br>
+<h3>14 June 2026 | 11:00 AM</h3>
+<p style="font-size:1.2rem">VEE PEES AUDITORIUM<br>Pookkattiri, Malappuram</p>
+
+<div class="countdown">
+<div class="box"><div class="num" id="d">0</div>Days</div>
+<div class="box"><div class="num" id="h">0</div>Hours</div>
+<div class="box"><div class="num" id="m">0</div>Minutes</div>
+<div class="box"><div class="num" id="s">0</div>Seconds</div>
+</div>
+
+<div class="section-title">Parents</div>
+<p><b>Mohideen Kutty & Raseena</b></p>
+<p>Parents of Groom</p>
+<br>
+<p><b>Abdul Gafoor & Rihana</b></p>
+<p>Parents of Bride</p>
+
+<a class="location" href="https://maps.app.goo.gl/W1WX5JZrHttVqxWq6" target="_blank">View Location</a>
+
+<br><br>
+<p>With prayers and blessings, we warmly invite you to celebrate our special day.</p>
+</div>
+</section>
+
+<script>
+function openInvitation(){
+document.getElementById('home').style.display='none';
+document.getElementById('invite').style.display='flex';
+}
+
+const target = new Date("June 14, 2026 11:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=target-now;
+document.getElementById('d').innerHTML=Math.floor(diff/86400000);
+document.getElementById('h').innerHTML=Math.floor((diff%86400000)/3600000);
+document.getElementById('m').innerHTML=Math.floor((diff%3600000)/60000);
+document.getElementById('s').innerHTML=Math.floor((diff%60000)/1000);
+},1000);
+
+for(let i=0;i<20;i++){
+let f=document.createElement('div');
+f.className='flower';
+f.innerHTML='❀';
+f.style.left=Math.random()*100+'vw';
+f.style.animationDuration=(5+Math.random()*10)+'s';
+document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
